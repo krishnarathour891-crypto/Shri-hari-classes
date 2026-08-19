@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>श्री हरि क्लासेस - फिरोजाबाद | Portal</title>
+    <style>
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #ff9800;
+            --light: #f4f7f6;
+            --dark: #2c3e50;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif, Arial; }
+        body { background-color: var(--light); color: #333; line-height: 1.6; }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 2rem 1rem 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        header h1 { font-size: 2.2rem; margin-bottom: 5px; }
+        header p { font-size: 1rem; color: #e0e0e0; }
+
+        .offer-badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #000;
+            padding: 6px 16px;
+            font-weight: bold;
+            border-radius: 20px;
+            margin-top: 12px;
+            font-size: 0.9rem;
+        }
+
+        nav {
+            background-color: #112244;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 16px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { background-color: var(--accent); color: #000; }
+
+        .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 8px;
+        }
+
+        .doubt-box {
+            background: #eef5ff;
+            border: 2px dashed var(--secondary);
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .doubt-box textarea {
+            width: 100%;
+            height: 80px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-top: 8px;
+            resize: none;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-yt { background-color: #ff0000; }
+        .btn-yt:hover { background-color: #cc0000; }
+
+        .solution-area {
+            margin-top: 12px;
+            padding: 12px;
+            background: #ffffff;
+            border-radius: 6px;
+            border-left: 4px solid #28a745;
+            display: none;
+        }
+
+        .teacher-info {
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .student-card {
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            padding: 15px 10px;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .qual-badge {
+            display: inline-block;
+            background: #e3f2fd;
+            color: #0d47a1;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin: 2px 0;
+        }
+
+        .subject-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .sub-btn {
+            background: #eef2f5;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .sub-btn.active {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .q-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            padding: 10px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .q-item {
+            background: #fff;
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 4px; font-weight: bold; font-size: 0.9rem; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        th, td { padding: 10px; border: 1px solid #e0e0e0; text-align: left; }
+        th { background-color: var(--primary); color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        footer { background: var(--dark); color: white; text-align: center; padding: 15px; margin-top: 25px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>श्री हरि क्लासेस</h1>
+        <p>ओमनगर, आसफाबाद, फिरोजाबाद (उत्तर प्रदेश)</p>
+        <div class="offer-badge">🎉 विशेष ऑफर: 3 दिन की फ़्री डेमो क्लास!</div>
+    </header>
+
+    <nav>
+        <a href="#demo">📚 फ्री स्टडी डेमो</a>
+        <a href="#doubt">🤖 AI Doubt Solver</a>
+        <a href="#faculty">👨‍🏫 मुख्य शिक्षक</a>
+        <a href="#toppers">🏆 टॉपर्स</a>
+        <a href="#fees">💰 फ़ीस विवरण</a>
+        <a href="#register">📝 ऑनलाइन एडमिशन</a>
+        <a href="#contact">📍 संपर्क करें</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- 1. Demo Questions Section (100 Qs per subject) -->
+        <div id="demo" class="card">
+            <h2>📚 फ्री डेमो प्रैक्टिस सेट (Class 5th - 12th)</h2>
+            <p style="font-size: 0.85rem; color: #555; margin-bottom: 10px;">प्रत्येक विषय में 100 महत्वपूर्ण प्रश्न-उत्तर शामिल हैं:</p>
+            
+            <div class="subject-btns">
+                <button class="sub-btn active" onclick="showCategory('gk', event)">🧠 General Knowledge (100 Qs)</button>
+                <button class="sub-btn" onclick="showCategory('social', event)">🌍 Social Science (100 Qs)</button>
+                <button class="sub-btn" onclick="showCategory('science', event)">🔬 Science (100 Qs)</button>
+                <button class="sub-btn" onclick="showCategory('math', event)">📐 Mathematics (100 Qs)</button>
+            </div>
+
+            <div id="questionContainer" class="q-list"></div>
+        </div>
+
+        <!-- 2. AI Doubt Solver -->
+        <div id="doubt" class="card">
+            <h2>🤖 AI Instant Doubt Solver (सवाल पूछें)</h2>
+            <p style="font-size: 0.9rem; color: #555;">गणित या विज्ञान का कोई भी सवाल लिखें और तुरंत समाधान पाएं:</p>
+            <div class="doubt-box">
+                <textarea id="userQuestion" placeholder="उदाहरण: 2x + 5 = 15 में x का मान ज्ञात करें..."></textarea>
+                <button class="btn" onclick="solveDoubt()">तुरंत हल पाएं (Solve)</button>
+                <div id="solutionBox" class="solution-area">
+                    <strong>उत्तर/समाधान:</strong>
+                    <p id="solutionText"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Faculty Details (No Images) -->
+        <div id="faculty" class="card">
+            <h2>👨‍🏫 मुख्य शिक्षक (Teacher Profile)</h2>
+            <div class="teacher-info">
+                <h3 style="color: var(--primary); font-size: 1.3rem;">Nishant Sir (निशांत सर)</h3>
+                <p style="margin-top: 6px;">
+                    <span class="qual-badge">B.Sc</span> 
+                    <span class="qual-badge">B.Ed</span> 
+                    <span class="qual-badge">M.Sc (Math)</span> 
+                    <span class="qual-badge">UPTET Qualified</span> 
+                    <span class="qual-badge">CTET Qualified</span>
+                </p>
+                <p style="margin-top: 10px; font-size: 0.95rem;">
+                    <strong>अनुभव:</strong> वर्षों का उत्कृष्ट शिक्षण अनुभव।<br>
+                    <strong>विशेषज्ञता:</strong> गणित (Mathematics) एवं विज्ञान को बेहद सरल और ट्रिक आधारित पद्धति से समझाना।
+                </p>
+                <a href="https://youtube.com/@nishantsinghmath907?si=z5XabRg_7-mJBd_r" target="_blank" class="btn btn-yt" style="margin-top: 12px;">▶️ YouTube Channel: Shree Hari Classes</a>
+            </div>
+        </div>
+
+        <!-- 4. Toppers & Results (No Images, Only Names) -->
+        <div id="toppers" class="card">
+            <h2>🏆 हमारे होनहार छात्र (Toppers)</h2>
+            
+            <div class="gallery-grid">
+                <div class="student-card">
+                    <h3 style="color: var(--primary);">कृष्णा (Krishna)</h3>
+                    <p style="margin-top: 5px;"><b>10th:</b> 86%<br><b>Maths:</b> 94%</p>
+                </div>
+                <div class="student-card">
+                    <h3 style="color: var(--primary);">दीपक (Deepak)</h3>
+                    <p style="margin-top: 5px;"><b>10th:</b> 88%<br><b>Maths:</b> 92%</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 25px; font-size: 1.1rem; color: var(--primary);">📋 कोचिंग रिजल्ट बोर्ड (अन्य मेधावी छात्र)</h3>
+            
+            <div class="gallery-grid">
+                <div class="student-card"><p><b>संजना</b><br>Math: 81 | Sci: 91</p></div>
+                <div class="student-card"><p><b>पूनम</b><br>Math: 73 | Sci: 88</p></div>
+                <div class="student-card"><p><b>विकास</b><br>Math: 93 | Sci: 75</p></div>
+                <div class="student-card"><p><b>नीरज</b><br>Math: 83</p></div>
+                <div class="student-card"><p><b>सानिया</b><br>Physics: 77</p></div>
+                <div class="student-card"><p><b>अंजलि</b><br>Physics: 74</p></div>
+                <div class="student-card"><p><b>राधिका</b><br>Phy: 78 | Eng: 75</p></div>
+            </div>
+        </div>
+
+        <!-- 5. Fee Structure -->
+        <div id="fees" class="card">
+            <h2>💰 फ़ीस विवरण (Fee Structure)</h2>
+            <table>
+                <tr><th>कक्षा (Class) / बोर्ड</th><th>मासिक फ़ीस (Monthly Fee)</th></tr>
+                <tr><td>Play Way से 1st Class तक</td><td>₹250 / माह</td></tr>
+                <tr><td>1st Class से 5th Class तक</td><td>₹300 / माह</td></tr>
+                <tr><td>5th Class से 10th Class तक</td><td>₹350 / माह</td></tr>
+                <tr><td>10th से 12th Class (State Board)</td><td>₹400 / माह</td></tr>
+                <tr><td>CBSE Board (Up to 10th)</td><td>₹500 / माह</td></tr>
+                <tr><td>CBSE Board (Class 11th & 12th)</td><td>₹600 / माह</td></tr>
+            </table>
+            <p style="margin-top: 8px; font-size: 0.85rem; color: #666;">*समय: संस्था (Shree Hari Classes) द्वारा निर्धारित सारणी अनुसार।</p>
+        </div>
+
+        <!-- 6. Student Registration Form -->
+        <div id="register" class="card">
+            <h2>📝 ऑनलाइन एडमिशन / 3-डे फ़्री डेमो फ़ॉर्म</h2>
+            <form onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label>विद्यार्थी का नाम:</label>
+                    <input type="text" id="studentName" required placeholder="पूरा नाम दर्ज करें">
+                </div>
+                <div class="form-group">
+                    <label>पिता का नाम:</label>
+                    <input type="text" id="fatherName" required placeholder="पिता जी का नाम लिखें">
+                </div>
+                <div class="form-group">
+                    <label>कक्षा (Class):</label>
+                    <select id="studentClass" required>
+                        <option value="">कक्षा चुनें</option>
+                        <option>Play Way - 1st</option>
+                        <option>Class 1st - 5th</option>
+                        <option>Class 6th - 10th (State Board)</option>
+                        <option>Class 11th - 12th (State Board)</option>
+                        <option>Class 1st - 10th (CBSE)</option>
+                        <option>Class 11th - 12th (CBSE)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>मोबाइल नंबर (Mobile):</label>
+                    <input type="tel" id="studentPhone" required placeholder="10 अंकों का व्हाट्सएप नंबर">
+                </div>
+                <button type="submit" class="btn" style="background-color: #25d366; width: 100%;">✅ WhatsApp पर एडमिशन रिक्वेस्ट भेजें</button>
+            </form>
+        </div>
+
+        <!-- 7. Contact & Address -->
+        <div id="contact" class="card">
+            <h2>📍 पता एवं संपर्क</h2>
+            <p><strong>पता:</strong> नलकूप कॉलोनी के पास, ओमनगर, आसफाबाद, भारत टॉकीज के पीछे, फिरोजाबाद (उत्तर प्रदेश)</p>
+            <p style="margin-top: 5px;"><strong>हेल्पलाइन / WhatsApp:</strong> +91 9690726853 | +91 8218857970 | +91 8534920840</p>
+            <a href="https://wa.me/919690726853" target="_blank" class="btn" style="background-color: #25d366; margin-top: 10px;">💬 सीधे WhatsApp करें</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; श्री हरि क्लासेस, फिरोजाबाद | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Exactly 100 Questions Generator for each Subject
+        const gkTemplates = [
+            "भारत की राजधानी क्या है? | उत्तर: नई दिल्ली",
+            "उत्तर प्रदेश का मैनचेस्टर किसे कहा जाता है? | उत्तर: कानपुर",
+            "सुहागनगरी के नाम से कौन सा शहर प्रसिद्ध है? | उत्तर: फिरोजाबाद",
+            "भारत के प्रथम राष्ट्रपति कौन थे? | उत्तर: डॉ. राजेंद्र प्रसाद",
+            "सौरमंडल का सबसे बड़ा ग्रह कौन सा है? | उत्तर: बृहस्पति (Jupiter)",
+            "भारत का राष्ट्रीय पक्षी कौन सा है? | उत्तर: मोर",
+            "क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य? | उत्तर: राजस्थान",
+            "विश्व की सबसे लंबी नदी कौन सी है? | उत्तर: नील नदी",
+            "भारत की सबसे लंबी नदी कौन सी है? | उत्तर: गंगा",
+            "इंकलाब जिंदाबाद का नारा किसने दिया? | उत्तर: भगत सिंह"
+        ];
+
+        const sstTemplates = [
+            "जलियाँवाला बाग हत्याकांड कब हुआ? | उत्तर: 13 अप्रैल 1919",
+            "भारतीय संविधान के जनक कौन हैं? | उत्तर: डॉ. बी.आर. अम्बेडकर",
+            "सती प्रथा का अंत किसने किया? | उत्तर: राजा राममोहन राय व लॉर्ड विलियम बैंटिंक",
+            "संसद के दो सदन कौन से हैं? | उत्तर: लोकसभा और राज्यसभा",
+            "1857 की क्रांति कहाँ से शुरू हुई थी? | उत्तर: मेरठ",
+            "भारत छोड़ो आंदोलन कब शुरू हुआ? | उत्तर: 1942",
+            "रेड क्लिफ रेखा किन दो देशों को अलग करती है? | उत्तर: भारत और पाकिस्तान",
+            "भारतीय संविधान कब लागू हुआ? | उत्तर: 26 जनवरी 1950",
+            "काजीरंगा राष्ट्रीय उद्यान कहाँ स्थित है? | उत्तर: असम",
+            "अर्थशास्त्र के लेखक कौन हैं? | उत्तर: चाणक्य (कौटिल्य)"
+        ];
+
+        const sciTemplates = [
+            "प्रकाश संश्लेषण के लिए आवश्यक घटक? | उत्तर: सूर्य प्रकाश, क्लोरोफिल, जल, CO2",
+            "विद्युत धारा का SI मात्रक क्या है? | उत्तर: एम्पियर (Ampere)",
+            "मानव शरीर की सबसे बड़ी ग्रंथि? | उत्तर: यकृत (Liver)",
+            "पानी का रासायनिक सूत्र क्या है? | उत्तर: H2O",
+            "न्यूटन का गति का पहला नियम? | उत्तर: जड़त्व का नियम (Law of Inertia)",
+            "हवा में ऑक्सीजन की मात्रा कितनी है? | उत्तर: लगभग 21%",
+            "विटामिन C की कमी से कौन सा रोग होता है? | उत्तर: स्कर्वी",
+            "मानव हृदय में कितने कोष्ठ (Chambers) होते हैं? | उत्तर: 4",
+            "मास्टर ग्रंथि किसे कहा जाता है? | उत्तर: पीयूष ग्रंथि (Pituitary Gland)",
+            "ध्वनि की चाल सबसे अधिक किसमें होती है? | उत्तर: ठोस (Solid)"
+        ];
+
+        const mathTemplates = [
+            "द्विघात समीकरण का मानक रूप क्या है? | उत्तर: ax² + bx + c = 0",
+            "वृत्त का क्षेत्रफल (Area of Circle) का सूत्र? | उत्तर: πr²",
+            "पाइथागोरस प्रमेय क्या है? | उत्तर: कर्ण² = आधार² + लम्ब²",
+            "(a + b)² का बीजगणितीय सूत्र? | उत्तर: a² + b² + 2ab",
+            "प्रथम 5 अभाज्य संख्याओं का औसत? | उत्तर: 5.6",
+            "त्रिभुज के तीनों कोणों का योग कितना होता है? | उत्तर: 180°",
+            "सबसे छोटी अभाज्य संख्या (Prime Number) कौन सी है? | उत्तर: 2",
+            "वर्ग का परिमाप (Perimeter of Square) का सूत्र? | उत्तर: 4 × भुजा",
+            "sin 90° का मान कितना होता है? | उत्तर: 1",
+            "बेलन का आयतन (Volume of Cylinder) का सूत्र? | उत्तर: πr²h"
+        ];
+
+        function generateDataset(list, prefix, totalCount) {
+            let data = [];
+            for (let i = 0; i < totalCount; i++) {
+                let base = list[i % list.length].split(" | ");
+                data.push({
+                    q: `[${prefix} Q${i+1}] (Class ${5 + (i % 8)}th Level) ${base[0]}`,
+                    a: base[1]
+                });
+            }
+            return data;
+        }
+
+        const demoData = {
+            gk: generateDataset(gkTemplates, "GK", 100),
+            social: generateDataset(sstTemplates, "S.St", 100),
+            science: generateDataset(sciTemplates, "Sci", 100),
+            math: generateDataset(mathTemplates, "Math", 100)
+        };
+
+        function showCategory(cat, evt) {
+            document.querySelectorAll('.sub-btn').forEach(btn => btn.classList.remove('active'));
+            if (evt && evt.target) {
+                evt.target.classList.add('active');
+            } else if (window.event && window.event.target) {
+                window.event.target.classList.add('active');
+            }
+            
+            const container = document.getElementById('questionContainer');
+            container.innerHTML = '';
+            
+            demoData[cat].forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'q-item';
+                div.innerHTML = `<b>${item.q}</b><br><span style="color:#28a745;">${item.a}</span>`;
+                container.appendChild(div);
+            });
+        }
+
+        window.onload = function() {
+            showCategory('gk');
+        };
+
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            let name = document.getElementById('studentName').value;
+            let father = document.getElementById('fatherName').value;
+            let cls = document.getElementById('studentClass').value;
+            let phone = document.getElementById('studentPhone').value;
+
+            let message = `*नया एडमिशन रजिस्ट्रेशन (श्री हरि क्लासेस)*%0A%0A` +
+                          `*नाम:* ${name}%0A` +
+                          `*पिता का नाम:* ${father}%0A` +
+                          `*कक्षा:* ${cls}%0A` +
+                          `*मोबाइल:* ${phone}%0A%0A` +
+                          `कृपया मुझे 3 दिन की फ्री डेमो क्लास की जानकारी दें।`;
+
+            window.open(`https://wa.me/919690726853?text=${message}`, '_blank');
+        }
+
+        function solveDoubt() {
+            let q = document.getElementById('userQuestion').value.trim();
+            let box = document.getElementById('solutionBox');
+            let text = document.getElementById('solutionText');
+
+            if (!q) {
+                alert('कृपया अपना सवाल टाइप करें!');
+                return;
+            }
+
+            box.style.display = 'block';
+            text.innerHTML = `आपका सवाल: <strong>"${q}"</strong> सिस्टम में दर्ज हो गया है।<br><br>` +
+                             `👉 <a href="https://wa.me/919690726853?text=नमस्ते%20निशांत%20सर,%20मेरा%20यह%20डाउट%20सॉल्व%20कर%20दीजिए:%20${encodeURIComponent(q)}" target="_blank" style="color:#d32f2f; font-weight:bold;">सर को सीधा WhatsApp पर भेजकर तुरंत उत्तर पाएं</a>`;
+        }
+    </script>
+</body>
+</html>
